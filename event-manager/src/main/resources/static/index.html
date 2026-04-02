@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventPro | Management Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-outer: #07060d;
+            --bg-card: #1a0f3c;
+            --bg-card-deep: #120a2e;
+            --purple-mid: #2d1472;
+            --purple-glow: #712cf9;
+            --magenta: #e83e8c;
+            --magenta-hover: #c4266e;
+            --magenta-glow: rgba(232, 62, 140, 0.35);
+            --white: #ffffff;
+            --off-white: #e8e0f5;
+            --muted: #a899c8;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-mid: rgba(255, 255, 255, 0.15);
+            --input-bg: rgba(0, 0, 0, 0.45);
+            --card-shadow: 0 40px 100px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(113, 44, 249, 0.2);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-outer);
+            background-image:
+                    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(113, 44, 249, 0.25) 0%, transparent 70%),
+                    radial-gradient(ellipse 50% 40% at 80% 100%, rgba(232, 62, 140, 0.1) 0%, transparent 60%);
+            min-height: 100vh;
+            color: var(--white);
+            padding: 50px 0 80px;
+        }
+
+        /* ── CARD ── */
+        .portfolio-card {
+            background: linear-gradient(160deg, #250e5e 0%, #1a0940 40%, #130730 100%);
+            border-radius: 24px;
+            border: 1px solid rgba(113, 44, 249, 0.3);
+            box-shadow: var(--card-shadow);
+            padding: 56px 52px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* decorative top-left glow blob */
+        .portfolio-card::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            left: -80px;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(113, 44, 249, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* decorative bottom-right magenta blob */
+        .portfolio-card::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            right: -60px;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(232, 62, 140, 0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ── HERO HEADER ── */
+        .hero-eyebrow {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.78rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--magenta);
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 2.6rem;
+            line-height: 1.1;
+            white-space: nowrap;
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle {
+            color: var(--off-white);
+            font-weight: 300;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title span {
+            color: var(--magenta);
+        }
+
+        /* thin accent line under header */
+        .header-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--magenta), var(--purple-glow));
+            border-radius: 2px;
+            margin: 18px auto 0;
+        }
+
+        /* ── SECTION LABEL ── */
+        .section-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--magenta);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.55rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--white);
+        }
+
+        /* ── FORM PANEL ── */
+        .form-panel {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 36px 40px;
+            position: relative;
+        }
+
+        .form-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(113,44,249,0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* ── INPUTS ── */
+        .form-control,
+        .form-select {
+            background: var(--input-bg) !important;
+            border: 1px solid var(--border-mid) !important;
+            border-radius: 10px !important;
+            color: var(--white) !important;
+            padding: 13px 16px !important;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem !important;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .form-control::placeholder { color: var(--muted) !important; opacity: 1; }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--magenta) !important;
+            box-shadow: 0 0 0 3px var(--magenta-glow) !important;
+            background: rgba(0, 0, 0, 0.6) !important;
+            outline: none;
+        }
+
+        .form-select option {
+            background-color: #1a0940;
+            color: var(--white);
+        }
+
+        /* ── INPUT LABELS ── */
+        .input-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--off-white);
+            margin-bottom: 7px;
+            display: block;
+        }
+
+
+        /* ── DATE PICKER ICON WHITE + BIGGER ── */
+        input[type="date"] {
+            font-size: 1rem !important;
+            padding: 15px 16px !important;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1) brightness(2);
+            cursor: pointer;
+            opacity: 0.9;
+            width: 22px;
+            height: 22px;
+            padding: 2px;
+        }
+
+        /* ── SELECT DROPDOWN ARROW WHITE ── */
+        .form-select {
+            appearance: none !important;
+            -webkit-appearance: none !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ffffff' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 16px center !important;
+            padding-right: 42px !important;
+        }
+
+        /* ── SUBMIT BUTTON ── */
+        .btn-primary {
+            background: var(--magenta);
+            border: none;
+            border-radius: 6px;
+            padding: 14px 52px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: white;
+            transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+
+        .btn-primary:hover {
+            background: var(--magenta-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px var(--magenta-glow);
+        }
+
+        .btn-primary:hover::after { width: 200px; height: 200px; }
+
+        /* ── DIVIDER ── */
+        .styled-hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(113,44,249,0.5), rgba(232,62,140,0.4), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── SEARCH BAR ── */
+        #searchInput {
+            background: rgba(0, 0, 0, 0.4) !important;
+            border: 1px solid var(--border-mid) !important;
+            border-radius: 8px !important;
+            color: var(--white) !important;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem !important;
+            min-width: 220px;
+        }
+
+        #searchInput::placeholder { color: var(--muted) !important; }
+        #searchInput:focus {
+            border-color: var(--magenta) !important;
+            box-shadow: 0 0 0 3px var(--magenta-glow) !important;
+        }
+
+        /* ── COUNT BADGE ── */
+        .count-pill {
+            background: rgba(232, 62, 140, 0.15);
+            border: 1px solid rgba(232, 62, 140, 0.4);
+            color: var(--magenta);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+            border-radius: 20px;
+            padding: 5px 16px;
+            white-space: nowrap;
+        }
+
+        /* ── EVENT CARDS ── */
+        .event-item-wrapper {
+            transition: transform 0.2s;
+        }
+
+        .event-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 22px 28px;
+            transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-item::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--purple-glow), var(--magenta));
+            border-radius: 3px 0 0 3px;
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .event-item:hover {
+            background: rgba(113, 44, 249, 0.08);
+            border-color: rgba(113, 44, 249, 0.4);
+            box-shadow: 0 8px 30px rgba(113, 44, 249, 0.15);
+        }
+
+        .event-item:hover::before { opacity: 1; }
+
+        .event-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            color: var(--white);
+            margin-bottom: 0;
+        }
+
+        .event-meta {
+            font-size: 0.8rem;
+            color: var(--off-white);
+            margin-top: 5px;
+            letter-spacing: 0.3px;
+        }
+
+        .event-desc {
+            font-size: 0.85rem;
+            color: rgba(232, 224, 245, 0.65);
+            margin-top: 10px;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        .category-badge {
+            background: rgba(232, 62, 140, 0.2);
+            border: 1px solid rgba(232, 62, 140, 0.5);
+            color: #f472b6;
+            border-radius: 4px;
+            padding: 2px 10px;
+            font-size: 0.65rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* ── DELETE BUTTON ── */
+        .delete-btn {
+            background: transparent;
+            border: 1px solid rgba(232, 62, 140, 0.3);
+            color: var(--magenta);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 6px;
+            padding: 7px 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .delete-btn:hover {
+            background: rgba(232, 62, 140, 0.15);
+            border-color: var(--magenta);
+            box-shadow: 0 0 12px var(--magenta-glow);
+            color: var(--magenta);
+        }
+
+        /* ── EMPTY STATE ── */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--off-white);
+        }
+        .empty-state .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+        .empty-state p {
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .portfolio-card { padding: 32px 20px; }
+            .form-panel { padding: 24px 20px; }
+            .hero-title { font-size: 1.6rem; letter-spacing: 2px; white-space: normal; }
+        }
+
+        /* ── LIVE CLOCK ── */
+        .live-clock-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 10px;
+            padding: 10px 24px;
+            margin-bottom: 40px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        .live-clock-bar .clock-time {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 3px;
+        }
+        .live-clock-bar .clock-date {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+        .live-clock-bar .clock-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--magenta);
+            animation: pulseDot 1.2s ease-in-out infinite;
+        }
+        @keyframes pulseDot {
+            0%,100% { opacity:1; transform:scale(1); }
+            50%      { opacity:0.3; transform:scale(0.6); }
+        }
+
+        /* ── COUNTDOWN CHIP on event cards ── */
+        .countdown-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            padding: 3px 10px;
+            margin-top: 8px;
+        }
+        .countdown-chip.upcoming  { background: rgba(113,44,249,0.18); border:1px solid rgba(113,44,249,0.45); color:#c4b5fd; }
+        .countdown-chip.today     { background: rgba(232,62,140,0.2);  border:1px solid rgba(232,62,140,0.6);  color:#f9a8d4; animation: urgentPulse 1.5s ease-in-out infinite; }
+        .countdown-chip.tomorrow  { background: rgba(250,180,50,0.15); border:1px solid rgba(250,180,50,0.5);  color:#fde68a; }
+        .countdown-chip.overdue   { background: rgba(239,68,68,0.15);  border:1px solid rgba(239,68,68,0.45);  color:#fca5a5; }
+        @keyframes urgentPulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(232,62,140,0.4); }
+            50%      { box-shadow: 0 0 0 6px rgba(232,62,140,0); }
+        }
+
+        /* ── TOAST NOTIFICATION ── */
+        #toastContainer {
+            position: fixed;
+            top: 24px; right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+        .toast-notif {
+            background: linear-gradient(135deg, #1e0a50, #2d1472);
+            border: 1px solid rgba(113,44,249,0.5);
+            border-left: 4px solid var(--magenta);
+            border-radius: 12px;
+            padding: 14px 18px;
+            min-width: 300px;
+            max-width: 360px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--white);
+            pointer-events: auto;
+            animation: slideInToast 0.35s ease forwards;
+        }
+        .toast-notif.hide { animation: slideOutToast 0.35s ease forwards; }
+        .toast-notif .toast-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--magenta);
+            margin-bottom: 3px;
+        }
+        .toast-notif .toast-body { font-size: 0.88rem; color: var(--off-white); line-height: 1.4; }
+        .toast-notif .toast-sub  { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+        @keyframes slideInToast  { from { opacity:0; transform:translateX(60px); } to { opacity:1; transform:translateX(0); } }
+        @keyframes slideOutToast { from { opacity:1; transform:translateX(0); }    to { opacity:0; transform:translateX(60px); } }
+
+        /* ── ALARM TIME + TIMER DURATION INPUTS ── */
+        .time-row { display: flex; gap: 12px; flex-wrap: wrap; }
+        .time-row > div { flex: 1; min-width: 160px; }
+        input[type="time"] {
+            font-size: 1rem !important;
+            padding: 15px 16px !important;
+            color-scheme: dark;
+        }
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1) brightness(2);
+            cursor: pointer;
+            width: 20px; height: 20px;
+        }
+        input[type="number"] {
+            font-size: 1rem !important;
+            padding: 15px 16px !important;
+        }
+
+        /* ── CARD ACTION BUTTONS ── */
+        .card-actions { display:flex; gap:8px; flex-direction:column; align-items:flex-end; flex-shrink:0; }
+        .action-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: var(--off-white);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.68rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            border-radius: 6px;
+            padding: 5px 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+            width: 100%;
+            text-align: center;
+        }
+        .action-btn.alarm-btn  { border-color: rgba(113,44,249,0.4); color:#c4b5fd; }
+        .action-btn.timer-btn  { border-color: rgba(56,189,248,0.4); color:#7dd3fc; }
+        .action-btn.alarm-btn:hover { background:rgba(113,44,249,0.15); border-color:#712cf9; }
+        .action-btn.timer-btn:hover { background:rgba(56,189,248,0.12); border-color:#38bdf8; }
+
+        /* ── MODAL OVERLAY ── */
+        .em-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+            z-index: 10000;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.25s;
+        }
+        .em-overlay.open { opacity:1; pointer-events:auto; }
+        .em-modal {
+            background: linear-gradient(160deg, #250e5e 0%, #1a0940 60%, #130730 100%);
+            border: 1px solid rgba(113,44,249,0.4);
+            border-radius: 20px;
+            padding: 36px 40px;
+            width: 100%; max-width: 420px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+            transform: translateY(20px);
+            transition: transform 0.25s;
+            position: relative;
+        }
+        .em-overlay.open .em-modal { transform: translateY(0); }
+        .em-modal-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+        .em-modal-sub {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+        .em-modal .input-label { margin-top:14px; }
+        .em-modal-close {
+            position: absolute; top:16px; right:18px;
+            background: transparent; border:none;
+            color: var(--muted); font-size: 1.3rem;
+            cursor:pointer; line-height:1;
+            transition: color 0.2s;
+        }
+        .em-modal-close:hover { color: var(--white); }
+        .em-modal .btn-primary { width:100%; margin-top:22px; padding:13px; }
+
+        /* ── TIMER DISPLAY (inside modal) ── */
+        .timer-display {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: var(--white);
+            text-align: center;
+            padding: 20px 0 8px;
+        }
+        .timer-display.running { color: #7dd3fc; }
+        .timer-display.done    { color: var(--magenta); animation: urgentPulse 1s infinite; }
+        .timer-controls { display:flex; gap:10px; margin-top:16px; }
+        .timer-controls button {
+            flex:1; padding:11px;
+            font-family:'Rajdhani',sans-serif; font-weight:700;
+            font-size:0.85rem; letter-spacing:1.5px; text-transform:uppercase;
+            border-radius:8px; border:none; cursor:pointer; transition:all 0.2s;
+        }
+        .tc-start  { background:rgba(56,189,248,0.2); border:1px solid rgba(56,189,248,0.5)!important; color:#7dd3fc; }
+        .tc-pause  { background:rgba(250,180,50,0.15); border:1px solid rgba(250,180,50,0.4)!important; color:#fde68a; }
+        .tc-reset  { background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35)!important; color:#fca5a5; }
+        .tc-start:hover { background:rgba(56,189,248,0.3); }
+        .tc-pause:hover { background:rgba(250,180,50,0.25); }
+        .tc-reset:hover { background:rgba(239,68,68,0.22); }
+
+        /* ── ALARM SET INDICATOR on card ── */
+        .alarm-set-chip {
+            display:inline-flex; align-items:center; gap:4px;
+            font-family:'Rajdhani',sans-serif; font-size:0.68rem; font-weight:700;
+            letter-spacing:1px; text-transform:uppercase;
+            background:rgba(113,44,249,0.15); border:1px solid rgba(113,44,249,0.4);
+            color:#c4b5fd; border-radius:4px; padding:2px 8px; margin-top:6px;
+        }
+    </style>
+</head>
+<body>
+
+
+<!-- TOAST CONTAINER -->
+<div id="toastContainer"></div>
+
+<div class="container" style="max-width: 960px;">
+    <div class="portfolio-card shadow-lg">
+
+        <!-- HERO HEADER -->
+        <div class="text-center mb-5">
+            <h1 class="hero-title">Event <span>Management</span> System</h1>
+            <p class="hero-subtitle">A system to plan, organize and manage events efficiently.</p>
+            <div class="header-line mx-auto"></div>
+        </div>
+
+        <!-- LIVE CLOCK BAR -->
+        <div class="live-clock-bar">
+            <span class="clock-dot"></span>
+            <span class="clock-date" id="clockDate">—</span>
+            <span class="clock-time" id="clockTime">--:--:--</span>
+        </div>
+
+
+        <!-- FORM PANEL -->
+        <div class="row justify-content-center mb-2">
+            <div class="col-lg-11">
+                <div class="mb-3">
+                    <p class="section-label">New Registration</p>
+                    <h2 class="section-title">Register an Event</h2>
+                </div>
+                <div class="form-panel">
+                    <form id="eventForm" class="row g-3">
+                        <div class="col-md-4">
+                            <label class="input-label">Event Title</label>
+                            <input type="text" id="title" class="form-control" placeholder="e.g. TechHack" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="input-label">Venue</label>
+                            <input type="text" id="location" class="form-control" placeholder="e.g. Auditorium" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="input-label">Event Date</label>
+                            <input type="date" id="eventDate" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="input-label">Event Category</label>
+                            <select id="category" class="form-select" required onchange="toggleCustomCategory()">
+                                <option value="" disabled selected>Select Event Category</option>
+                                <option value="Technical">💻 Technical (Hackathon/Coding)</option>
+                                <option value="Cultural">🎨 Cultural (Fest/Music)</option>
+                                <option value="Workshop">📚 Workshop (Seminar/Learning)</option>
+                                <option value="Other">✨ Other (Custom Type)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12" id="customCategoryDiv" style="display: none;">
+                            <label class="input-label">Custom Category</label>
+                            <input type="text" id="customCategory" class="form-control" placeholder="Type your custom event type (e.g. Sports, Meeting)...">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="input-label">Description</label>
+                            <textarea id="description" class="form-control" rows="2" placeholder="Briefly describe the event purpose..."></textarea>
+                        </div>
+
+
+                        <div class="col-12">
+                            <div class="time-row">
+                                <div>
+                                    <label class="input-label">⏰ Alarm Time <span style="color:var(--muted);font-weight:400;letter-spacing:0">(notify me at)</span></label>
+                                    <input type="time" id="alarmTime" class="form-control" placeholder="Set alarm time">
+                                </div>
+                                <div>
+                                    <label class="input-label">⏱ Event Timer <span style="color:var(--muted);font-weight:400;letter-spacing:0">(duration in min)</span></label>
+                                    <input type="number" id="timerDuration" class="form-control" placeholder="e.g. 90" min="1" max="1440">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="btn btn-primary shadow">Register New Event</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="styled-hr"></div>
+
+        <!-- EVENTS LIST HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <div>
+                <h2 class="section-title mb-0">Active Engagements</h2>
+            </div>
+            <div class="d-flex gap-3 align-items-center flex-wrap">
+                <input type="text" id="searchInput" class="form-control form-control-sm"
+                       placeholder="🔍 Search events..." onkeyup="filterEvents()">
+                <span class="count-pill" id="countBadge">0 Events</span>
+            </div>
+        </div>
+
+        <!-- EVENTS LIST -->
+        <div id="eventList" class="d-flex flex-column gap-3"></div>
+
+    </div>
+</div>
+
+<script>
+    function toggleCustomCategory() {
+        const select = document.getElementById('category');
+        const customDiv = document.getElementById('customCategoryDiv');
+        if (select.value === 'Other') {
+            customDiv.style.display = 'block';
+            document.getElementById('customCategory').required = true;
+        } else {
+            customDiv.style.display = 'none';
+            document.getElementById('customCategory').required = false;
+        }
+    }
+
+    // ── Live clock ──────────────────────────────────────────────────────────
+    function startClock() {
+        function tick() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-IN', { hour12: false });
+            const dateStr = now.toLocaleDateString('en-IN', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
+            document.getElementById('clockTime').textContent = timeStr;
+            document.getElementById('clockDate').textContent = dateStr;
+        }
+        tick();
+        setInterval(tick, 1000);
+    }
+
+    // ── Countdown helpers ────────────────────────────────────────────────────
+    function getCountdownChip(eventDateStr) {
+        const today    = new Date(); today.setHours(0,0,0,0);
+        const evDate   = new Date(eventDateStr + 'T00:00:00');
+        const diffMs   = evDate - today;
+        const diffDays = Math.round(diffMs / 86400000);
+
+        if (diffDays < 0)  return `<span class="countdown-chip overdue">⚠ Overdue by ${Math.abs(diffDays)}d</span>`;
+        if (diffDays === 0) return `<span class="countdown-chip today">🔔 TODAY</span>`;
+        if (diffDays === 1) return `<span class="countdown-chip tomorrow">⏰ Tomorrow</span>`;
+        if (diffDays <= 7)  return `<span class="countdown-chip upcoming">⏳ In ${diffDays} days</span>`;
+        if (diffDays <= 30) return `<span class="countdown-chip upcoming">📅 In ${diffDays} days</span>`;
+        return `<span class="countdown-chip upcoming">🗓 In ${diffDays} days</span>`;
+    }
+
+    // ── Toast notification ───────────────────────────────────────────────────
+    function showToast(title, body, sub = '', duration = 4500) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast-notif';
+        toast.innerHTML = `<div class="toast-title">${title}</div><div class="toast-body">${body}</div>${sub ? `<div class="toast-sub">${sub}</div>` : ''}`;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.classList.add('hide');
+            setTimeout(() => toast.remove(), 380);
+        }, duration);
+    }
+
+    // ── Check upcoming events and fire alarms ────────────────────────────────
+    function checkAlarms(events) {
+        const today    = new Date(); today.setHours(0,0,0,0);
+        const todayEvents    = [];
+        const tomorrowEvents = [];
+        const overdueEvents  = [];
+        const week7Events    = [];
+
+        events.forEach(e => {
+            const evDate  = new Date(e.eventDate + 'T00:00:00');
+            const diffDays = Math.round((evDate - today) / 86400000);
+            if (diffDays === 0)  todayEvents.push(e);
+            else if (diffDays === 1) tomorrowEvents.push(e);
+            else if (diffDays < 0)   overdueEvents.push(e);
+            else if (diffDays === 7) week7Events.push(e);
+        });
+
+        if (todayEvents.length)    showToast('🔔 Event Today!',    `<strong>${todayEvents.map(e=>e.title).join(', ')}</strong>`, `📍 ${todayEvents[0].location}`, 6000);
+        if (tomorrowEvents.length) showToast('⏰ Due Tomorrow',     `<strong>${tomorrowEvents.map(e=>e.title).join(', ')}</strong>`, `📍 ${tomorrowEvents[0].location}`, 5500);
+        if (week7Events.length)    showToast('📅 Coming in 7 Days', `<strong>${week7Events.map(e=>e.title).join(', ')}</strong>`, `📍 ${week7Events[0].location}`, 5000);
+        if (overdueEvents.length)  showToast('⚠ Overdue Events',   `${overdueEvents.length} event(s) past their date`, overdueEvents.map(e=>e.title).join(', '), 5500);
+    }
+
+    // ── Fetch & render events ────────────────────────────────────────────────
+    async function fetchEvents() {
+        const res = await fetch('/api/events');
+        const data = await res.json();
+        const list = document.getElementById('eventList');
+        document.getElementById('countBadge').innerText = `${data.length} Event${data.length !== 1 ? 's' : ''}`;
+
+        if (data.length === 0) {
+            list.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <p>No events registered yet.<br>Use the form above to create your first event.</p>
+                </div>`;
+            return;
+        }
+
+        list.innerHTML = data.map(e => `
+            <div class="event-item-wrapper">
+                <div class="event-item d-flex justify-content-between align-items-start gap-3">
+                    <div style="min-width:0;flex:1;">
+                        <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                            <h5 class="event-title">${e.title}</h5>
+                            <span class="category-badge">${e.category || 'General'}</span>
+                        </div>
+                        <p class="event-meta">📍 ${e.location} &nbsp;|&nbsp; 📅 ${e.eventDate}</p>
+                        ${getCountdownChip(e.eventDate)}
+                        ${e.alarmTime ? `<span class="alarm-set-chip">🔔 Alarm: ${e.alarmTime}</span>` : ''}
+                        ${e.timerDuration ? `<span class="alarm-set-chip" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.35);color:#7dd3fc;margin-left:4px;">⏱ ${e.timerDuration} min</span>` : ''}
+                        ${e.description ? `<p class="event-desc">${e.description}</p>` : ''}
+                    </div>
+                    <div class="card-actions">
+                        <a class="delete-btn" onclick="deleteEvent(${e.id})">Remove</a>
+                        <button class="action-btn alarm-btn" onclick="openAlarmModal(${e.id}, '${e.title}', '${e.alarmTime || ''}')">🔔 Alarm</button>
+                        <button class="action-btn timer-btn" onclick="openTimerModal(${e.id}, '${e.title}', ${e.timerDuration || 0})">⏱ Timer</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        checkAlarms(data);
+    }
+
+    function filterEvents() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const wrappers = document.querySelectorAll('.event-item-wrapper');
+        let visibleCount = 0;
+
+        wrappers.forEach(wrapper => {
+            const matches = wrapper.innerText.toLowerCase().includes(searchTerm);
+            wrapper.style.display = matches ? "block" : "none";
+            if (matches) visibleCount++;
+        });
+
+        // Show/hide no-results message
+        let noResult = document.getElementById('noSearchResult');
+        if (visibleCount === 0 && searchTerm !== '') {
+            if (!noResult) {
+                noResult = document.createElement('div');
+                noResult.id = 'noSearchResult';
+                noResult.className = 'empty-state';
+                noResult.innerHTML = `<div class="empty-icon">🔍</div><p>No events found for "<strong style="color:var(--off-white)">${searchTerm}</strong>".<br>Try a different keyword.</p>`;
+                document.getElementById('eventList').appendChild(noResult);
+            } else {
+                noResult.querySelector('p').innerHTML = `No events found for "<strong style="color:var(--off-white)">${searchTerm}</strong>".<br>Try a different keyword.`;
+                noResult.style.display = 'block';
+            }
+        } else if (noResult) {
+            noResult.style.display = 'none';
+        }
+    }
+
+    document.getElementById('eventForm').onsubmit = async (e) => {
+        e.preventDefault();
+
+        const mainCat = document.getElementById('category').value;
+        const customCat = document.getElementById('customCategory').value;
+
+        const payload = {
+            title: document.getElementById('title').value,
+            location: document.getElementById('location').value,
+            eventDate: document.getElementById('eventDate').value,
+            description: document.getElementById('description').value,
+            category: mainCat === 'Other' ? customCat : mainCat,
+            alarmTime: document.getElementById('alarmTime').value || null,
+            timerDuration: document.getElementById('timerDuration').value ? parseInt(document.getElementById('timerDuration').value) : null
+        };
+
+        await fetch('/api/events', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(payload)
+        });
+
+        document.getElementById('eventForm').reset();
+        document.getElementById('customCategoryDiv').style.display = 'none';
+        fetchEvents();
+    };
+
+    async function deleteEvent(id) {
+        if (confirm('Are you sure you want to archive this record?')) {
+            await fetch(`/api/events/${id}`, { method: 'DELETE' });
+            fetchEvents();
+        }
+    }
+
+
+    // ── MODAL HELPERS ────────────────────────────────────────────────────────
+    function openModal(id)  { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // close on overlay click
+    document.querySelectorAll && window.addEventListener('click', e => {
+        ['alarmModal','timerModal'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el && e.target === el) closeModal(id);
+        });
+    });
+
+    // ── ALARM ENGINE ─────────────────────────────────────────────────────────
+    let currentAlarmEventId = null;
+    const alarmIntervals = {};
+
+    function openAlarmModal(eventId, title, existingTime) {
+        currentAlarmEventId = eventId;
+        document.getElementById('alarmModalSub').textContent = `Event: ${title}`;
+        document.getElementById('alarmModalTime').value = existingTime || '';
+        document.getElementById('alarmModalNote').value = '';
+        openModal('alarmModal');
+    }
+
+    function saveAlarm() {
+        const t    = document.getElementById('alarmModalTime').value;
+        const note = document.getElementById('alarmModalNote').value;
+        if (!t) { showToast('⚠ No Time Set', 'Please pick a time for your alarm.', '', 3000); return; }
+
+        // Request browser notification permission
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+
+        // Store alarm in localStorage keyed by eventId
+        const alarms = JSON.parse(localStorage.getItem('em_alarms') || '{}');
+        alarms[currentAlarmEventId] = { time: t, note };
+        localStorage.setItem('em_alarms', JSON.stringify(alarms));
+
+        scheduleAlarm(currentAlarmEventId, t, note);
+        showToast('🔔 Alarm Set!', `Alarm scheduled for <strong>${t}</strong>`, note || '', 4000);
+        closeModal('alarmModal');
+    }
+
+    function scheduleAlarm(eventId, timeStr, note) {
+        if (alarmIntervals[eventId]) clearInterval(alarmIntervals[eventId]);
+        alarmIntervals[eventId] = setInterval(() => {
+            const now     = new Date();
+            const nowHHMM = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+            if (nowHHMM === timeStr && now.getSeconds() < 5) {
+                fireAlarm(eventId, timeStr, note);
+                clearInterval(alarmIntervals[eventId]);
+                // Remove from storage after firing
+                const alarms = JSON.parse(localStorage.getItem('em_alarms') || '{}');
+                delete alarms[eventId];
+                localStorage.setItem('em_alarms', JSON.stringify(alarms));
+            }
+        }, 4000);
+    }
+
+    function fireAlarm(eventId, timeStr, note) {
+        showToast('🔔 ALARM RINGING!', `It's <strong>${timeStr}</strong> — your event is starting!`, note || 'Time to go!', 10000);
+        // Browser notification
+        if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('📅 Event Alarm', {
+                body: `It's ${timeStr}! ${note || 'Your event is starting!'}`,
+                icon: ''
+            });
+        }
+        // Beep using Web Audio API
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            [0, 0.25, 0.5].forEach(delay => {
+                const osc  = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.value = 880;
+                osc.type = 'sine';
+                gain.gain.setValueAtTime(0.3, ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.4);
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + 0.45);
+            });
+        } catch(e) {}
+    }
+
+    function restoreAlarms() {
+        const alarms = JSON.parse(localStorage.getItem('em_alarms') || '{}');
+        Object.entries(alarms).forEach(([id, { time, note }]) => scheduleAlarm(id, time, note));
+    }
+
+    // ── TIMER ENGINE ─────────────────────────────────────────────────────────
+    let timerInterval  = null;
+    let timerRemaining = 0;
+    let timerRunning   = false;
+
+    function openTimerModal(eventId, title, existingMins) {
+        document.getElementById('timerModalSub').textContent = `Event: ${title}`;
+        document.getElementById('timerModalMins').value = existingMins || '';
+        timerReset();
+        openModal('timerModal');
+    }
+
+    function timerStart() {
+        const mins = parseInt(document.getElementById('timerModalMins').value);
+        if (!mins || mins < 1) { showToast('⚠ No Duration', 'Enter a duration in minutes first.', '', 3000); return; }
+        if (!timerRunning) {
+            if (timerRemaining === 0) timerRemaining = mins * 60;
+            timerRunning = true;
+            timerInterval = setInterval(() => {
+                timerRemaining--;
+                renderTimerDisplay();
+                if (timerRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    timerRunning = false;
+                    document.getElementById('timerDisplay').className = 'timer-display done';
+                    showToast('⏱ Timer Done!', `Event timer has finished!`, '', 8000);
+                    try {
+                        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                        [0,0.3,0.6,0.9].forEach(d => {
+                            const o = ctx.createOscillator(), g = ctx.createGain();
+                            o.connect(g); g.connect(ctx.destination);
+                            o.frequency.value = 660; o.type = 'triangle';
+                            g.gain.setValueAtTime(0.3, ctx.currentTime+d);
+                            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+d+0.5);
+                            o.start(ctx.currentTime+d); o.stop(ctx.currentTime+d+0.55);
+                        });
+                    } catch(e){}
+                }
+            }, 1000);
+            document.getElementById('timerDisplay').className = 'timer-display running';
+        }
+    }
+
+    function timerPause() {
+        if (timerRunning) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            document.getElementById('timerDisplay').className = 'timer-display';
+        }
+    }
+
+    function timerReset() {
+        clearInterval(timerInterval);
+        timerRunning   = false;
+        timerRemaining = 0;
+        document.getElementById('timerDisplay').textContent = '00:00:00';
+        document.getElementById('timerDisplay').className   = 'timer-display';
+    }
+
+    function renderTimerDisplay() {
+        const h = Math.floor(timerRemaining / 3600);
+        const m = Math.floor((timerRemaining % 3600) / 60);
+        const s = timerRemaining % 60;
+        document.getElementById('timerDisplay').textContent =
+            String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    }
+
+
+    window.onload = () => { startClock(); fetchEvents(); restoreAlarms(); };
+</script>
+
+<!-- ALARM MODAL -->
+<div class="em-overlay" id="alarmModal">
+    <div class="em-modal">
+        <button class="em-modal-close" onclick="closeModal('alarmModal')">✕</button>
+        <div class="em-modal-title">🔔 Set Alarm</div>
+        <div class="em-modal-sub" id="alarmModalSub">Choose when to be notified</div>
+        <label class="input-label">Alarm Time</label>
+        <input type="time" id="alarmModalTime" class="form-control">
+        <label class="input-label" style="margin-top:14px">Reminder Note <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+        <input type="text" id="alarmModalNote" class="form-control" placeholder="e.g. Prepare slides before this!">
+        <button class="btn btn-primary" onclick="saveAlarm()">Set Alarm</button>
+    </div>
+</div>
+
+<!-- TIMER MODAL -->
+<div class="em-overlay" id="timerModal">
+    <div class="em-modal">
+        <button class="em-modal-close" onclick="closeModal('timerModal')">✕</button>
+        <div class="em-modal-title">⏱ Event Timer</div>
+        <div class="em-modal-sub" id="timerModalSub">Countdown for your event</div>
+        <label class="input-label">Duration (minutes)</label>
+        <input type="number" id="timerModalMins" class="form-control" placeholder="e.g. 90" min="1" max="1440">
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+        <div class="timer-controls">
+            <button class="tc-start" onclick="timerStart()">▶ Start</button>
+            <button class="tc-pause" onclick="timerPause()">⏸ Pause</button>
+            <button class="tc-reset" onclick="timerReset()">↺ Reset</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
